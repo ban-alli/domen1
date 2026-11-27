@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة الندي للخيام وتنظيم المعارض | الرياض والدمام</title>
+    <!-- استدعاء خطوط جوجل العربية (تجول والقاهرة) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- إطار عمل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            gold: '#C59B27',
+                            goldLight: '#E5C158',
+                            goldDark: '#9E7916',
+                            navy: '#0F172A',
+                            charcoal: '#1E293B',
+                            sand: '#F8F5EE',
+                            sandDark: '#EFE9DC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F8F5EE;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C59B27 0%, #E5C158 50%, #9E7916 100%);
+        }
+        .navy-gradient {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        }
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(197, 155, 39, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(197, 155, 39, 0.08) 1px, #0F172A 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(197, 155, 39, 0.2);
+        }
+        /* شريط تمرير أنيق */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C59B27;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-royal-gold selection:text-white">
+
+    <!-- الشريط العلوي السريع (Top Bar) -->
+    <div class="bg-royal-navy text-gray-300 text-xs sm:text-sm py-2 border-b border-royal-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-royal-gold"></i>
+                    <span>الرياض (حي الخليج) - الدمام وجميع مناطق المملكة</span>
+                </span>
+                <span class="hidden md:flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope text-royal-gold"></i>
+                    <a href="mailto:elnadaevents@gmail.com" class="hover:text-royal-gold transition">elnadaevents@gmail.com</a>
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="copyBloggerCode()" id="copyCodeBtn" class="bg-royal-charcoal hover:bg-royal-gold text-white border border-royal-gold/50 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-code"></i>
+                    <span>نسخ كود المدونة / HTML</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر الرئيسي (Header & Navigation) -->
+    <header class="sticky top-0 z-40 bg-royal-navy/95 backdrop-blur-md border-b border-royal-gold/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار واسم المؤسسة -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center text-royal-navy shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-campground text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-extrabold text-lg sm:text-xl text-white tracking-wide">مؤسسة الندي</span>
+                        <span class="block text-xs text-royal-goldLight font-medium">للخيام وتنظيم المعارض</span>
+                    </div>
+                </a>
+
+                <!-- قائمة التنقل لسطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-8 font-heading font-semibold text-sm text-gray-200">
+                    <a href="#home" class="hover:text-royal-gold transition py-2">الرئيسية</a>
+                    <a href="#services" class="hover:text-royal-gold transition py-2">خدماتنا</a>
+                    <a href="#portfolio" class="hover:text-royal-gold transition py-2">معرض الأعمال</a>
+                    <a href="#why-us" class="hover:text-royal-gold transition py-2">مميزاتنا</a>
+                    <a href="#clients" class="hover:text-royal-gold transition py-2">عملاؤنا</a>
+                    <a href="#contact" class="hover:text-royal-gold transition py-2">اتصل بنا</a>
+                </nav>
+
+                <!-- أزرار التواصل السريع -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="tel:+966582985430" dir="ltr" class="bg-royal-charcoal hover:bg-slate-700 text-white border border-royal-gold/40 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-royal-gold"></i>
+                        <span>+966 58 298 5430</span>
+                    </a>
+                    <a href="https://wa.me/966582985430?text=السلام%20عليكم%20مؤسسة%20الندي،%20أرغب%20في%20الاستفسار%20عن%20تأجير%20الخيام%20وتنظيم%20الفعاليات" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>واتساب</span>
+                    </a>
+                </div>
+
+                <!-- زر القائمة للجوال -->
+                <button onclick="toggleMobileMenu()" aria-label="فتح القائمة" class="lg:hidden text-gray-200 hover:text-royal-gold p-2 rounded-lg focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl" id="mobileMenuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال المنسدلة -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-royal-charcoal border-t border-royal-gold/20 px-4 pt-3 pb-6 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-royal-navy hover:text-royal-gold font-semibold">الرئيسية</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-royal-navy hover:text-royal-gold font-semibold">خدماتنا</a>
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-royal-navy hover:text-royal-gold font-semibold">معرض الأعمال</a>
+            <a href="#why-us" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-royal-navy hover:text-royal-gold font-semibold">لماذا تختارنا</a>
+            <a href="#clients" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-royal-navy hover:text-royal-gold font-semibold">عملاؤنا</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-royal-navy hover:text-royal-gold font-semibold">اتصل بنا</a>
+            <div class="pt-3 grid grid-cols-2 gap-2">
+                <a href="tel:+966582985430" class="bg-royal-navy text-white border border-royal-gold/40 py-2.5 rounded-xl text-center text-sm font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone text-royal-gold"></i> اتصال مباشر
+                </a>
+                <a href="https://wa.me/966582985430" target="_blank" class="bg-emerald-600 text-white py-2.5 rounded-xl text-center text-sm font-bold flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> واتساب
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative hero-pattern text-white py-20 lg:py-28 overflow-hidden">
+        <!-- تأثيرات إضاءة خلفية -->
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-royal-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 bg-royal-charcoal/80 border border-royal-gold/40 px-4 py-1.5 rounded-full text-royal-goldLight text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-crown text-royal-gold"></i>
+                        <span>حلول متكاملة للفعاليات في الرياض والدمام وكافة المناطق</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight">
+                        مؤسسة الندي <span class="text-transparent bg-clip-text gold-gradient">للخيام وتنظيم المعارض</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        نبتكر مساحات استثنائية تليق بمناسباتكم الكبرى؛ متخصصون في تأجير الخيام الأوروبية الفاخرة، وبيوت الشعر الملكية، وتجهيز المعارض والمؤتمرات بأرقى أنواع الفرش والإضاءة وأنظمة التكييف.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/966582985430?text=السلام%20عليكم%20مؤسسة%20الندي،%20أرغب%20في%20طلب%20عرض%20سعر" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto gold-gradient hover:opacity-95 text-royal-navy font-heading font-extrabold px-8 py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-2.5 text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>تواصل واتساب: 966582985430+</span>
+                        </a>
+                        <a href="tel:+966582985430" class="w-full sm:w-auto bg-royal-charcoal/90 hover:bg-slate-800 text-white border border-royal-gold/50 font-heading font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-2.5 text-base">
+                            <i class="fa-solid fa-phone-volume text-royal-gold"></i>
+                            <span>اتصال مباشر الآن</span>
+                        </a>
+                    </div>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-heading font-extrabold text-royal-gold">+15</div>
+                            <div class="text-xs sm:text-sm text-gray-400">عاماً من الخبرة</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-heading font-extrabold text-royal-gold">+500</div>
+                            <div class="text-xs sm:text-sm text-gray-400">فعالية ومعرض</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-heading font-extrabold text-royal-gold">100%</div>
+                            <div class="text-xs sm:text-sm text-gray-400">التزام بالجودة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية مميزة في الهيرو -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-royal-gold/40 shadow-2xl bg-royal-charcoal p-2">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-slate-800 via-royal-navy to-slate-900 flex flex-col justify-between p-6">
+                            <!-- رسم هندسي زخرفي -->
+                            <div class="absolute inset-0 opacity-20 flex items-center justify-center pointer-events-none">
+                                <svg class="w-72 h-72 text-royal-gold" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="100,15 185,165 15,165" />
+                                    <polygon points="100,35 165,155 35,155" />
+                                    <line x1="100" y1="15" x2="100" y2="165" />
+                                    <path d="M15,165 Q100,115 185,165" />
+                                </svg>
+                            </div>
+                            <div class="relative z-10 flex justify-between items-start">
+                                <span class="bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">تجهيز ملكي متكامل</span>
+                                <div class="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-royal-gold">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="relative z-10 bg-royal-navy/85 backdrop-blur-md border border-royal-gold/30 rounded-2xl p-4 space-y-2">
+                                <h3 class="font-heading font-bold text-lg text-white">تغطية شاملة لجميع المناسبات</h3>
+                                <p class="text-xs text-gray-300 leading-relaxed">
+                                    خيام أوروبية مكيفة • بيوت شعر ملكية • كراسي كلاسيكية وكنب مركاز • تجهيز أجنحة المعارض والمسارح.
+                                </p>
+                                <div class="flex items-center justify-between pt-2 text-xs text-royal-goldLight font-semibold">
+                                    <span><i class="fa-solid fa-check-circle ml-1"></i> فرع الرياض</span>
+                                    <span><i class="fa-solid fa-check-circle ml-1"></i> فرع الدمام</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات المتكاملة (Services Section) -->
+    <section id="services" class="py-20 bg-royal-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-royal-goldDark font-heading font-bold text-sm tracking-wider uppercase">ماذا نقدم لعملائنا</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-royal-navy">خدماتنا المتكاملة للفعاليات</h2>
+                <div class="w-24 h-1.5 gold-gradient mx-auto rounded-full"></div>
+                <p class="text-slate-600 text-base pt-2">
+                    نوفر في مؤسسة الندي مجموعة شاملة من التجهيزات لضمان نجاح فعاليتك، بدءاً من الخيام الفاخرة وحتى أدق تفاصيل الفرش والإضاءة.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- الخدمة 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-royal-gold/20 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl navy-gradient text-royal-gold flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-tent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royal-navy mb-3">خيام أوروبية فاخرة</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            خيام أوروبية بتصاميم حديثة ومقاسات متنوعة، مجهزة بأفضل أنظمة الإضاءة والتكييف المركزية للفعاليات والمؤتمرات الكبرى والمناسبات الخاصة.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/966582985430?text=استفسار%20عن%20خيام%20أوروبية%20فاخرة" target="_blank" class="inline-flex items-center gap-2 text-royal-goldDark font-heading font-bold text-sm hover:text-royal-navy transition">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- الخدمة 2 -->
+                <div class="bg-white rounded-3xl p-7 border border-royal-gold/20 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl navy-gradient text-royal-gold flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-mosque"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royal-navy mb-3">بيوت شعر أصيلة</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            بيوت شعر ملكية وتراثية تجمع بين أصالة الماضي وفخامة الحاضر للمناسبات الخاصة والخيم الرمضانية والمجالس العربية الأصيلة.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/966582985430?text=استفسار%20عن%20بيوت%20شعر%20أصيلة" target="_blank" class="inline-flex items-center gap-2 text-royal-goldDark font-heading font-bold text-sm hover:text-royal-navy transition">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- الخدمة 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-royal-gold/20 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl navy-gradient text-royal-gold flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-couch"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royal-navy mb-3">تأجير فرش وكراسي</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            تشكيلة واسعة من الكراسي الكلاسيكية الملكية والكنب المركاز والفرش والسجاد الفاخر الذي يضفي طابعاً راقياً وفخماً لفعاليتك.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/966582985430?text=استفسار%20عن%20تأجير%20فرش%20وكراسي" target="_blank" class="inline-flex items-center gap-2 text-royal-goldDark font-heading font-bold text-sm hover:text-royal-navy transition">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- الخدمة 4 -->
+                <div class="bg-white rounded-3xl p-7 border border-royal-gold/20 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl navy-gradient text-royal-gold flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royal-navy mb-3">تنظيم وتجهيز المعارض</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            إدارة متكاملة للمعارض والمؤتمرات من تصميم الأجنحة وتجهيز الشاشات العملاقة والمسارح وأنظمة الصوت والإضاءة الاحترافية.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/966582985430?text=استفسار%20عن%20تنظيم%20وتجهيز%20المعارض" target="_blank" class="inline-flex items-center gap-2 text-royal-goldDark font-heading font-bold text-sm hover:text-royal-navy transition">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الأعمال التفاعلي (Portfolio Section - All 10 Projects) -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="text-royal-goldDark font-heading font-bold text-sm">إنجازاتنا على أرض الواقع</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-royal-navy">معرض أعمالنا ومشاريعنا</h2>
+                <div class="w-24 h-1.5 gold-gradient mx-auto rounded-full"></div>
+                <p class="text-slate-600 text-base pt-2">
+                    نستعرض مجموعة مختارة من نماذج التجهيز والتنفيذ للخيام الأوروبية وبيوت الشعر وتأجير الفرش وتنظيم المعارض.
+                </p>
+            </div>
+
+            <!-- أزرار التصفية (Filter Tabs) -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12" id="portfolioFilters">
+                <button onclick="filterProjects('all', this)" class="filter-btn active bg-royal-navy text-white px-5 py-2.5 rounded-full text-sm font-heading font-bold transition shadow-md">
+                    الكل (10)
+                </button>
+                <button onclick="filterProjects('european', this)" class="filter-btn bg-royal-sand hover:bg-royal-sandDark text-royal-navy px-5 py-2.5 rounded-full text-sm font-heading font-bold transition">
+                    خيام أوروبية
+                </button>
+                <button onclick="filterProjects('bayt-shaar', this)" class="filter-btn bg-royal-sand hover:bg-royal-sandDark text-royal-navy px-5 py-2.5 rounded-full text-sm font-heading font-bold transition">
+                    بيوت شعر
+                </button>
+                <button onclick="filterProjects('furniture', this)" class="filter-btn bg-royal-sand hover:bg-royal-sandDark text-royal-navy px-5 py-2.5 rounded-full text-sm font-heading font-bold transition">
+                    تأجير فرش
+                </button>
+                <button onclick="filterProjects('exhibitions', this)" class="filter-btn bg-royal-sand hover:bg-royal-sandDark text-royal-navy px-5 py-2.5 rounded-full text-sm font-heading font-bold transition">
+                    تنظيم معارض
+                </button>
+            </div>
+
+            <!-- شبكة المشاريع العشرة -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolioGrid">
+                <!-- المشروع 1 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="european">
+                    <div class="h-48 bg-gradient-to-br from-indigo-950 via-royal-navy to-amber-900/80 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-crown text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">خيام أوروبية</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-lightbulb text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">خيمة ملكية فاخرة بإضاءة ملونة وكراسي ذهبية</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            تجهيزات الخيام الفاخرة مع أنظمة إضاءة حديثة وكراسي ذهبية للمناسبات الراقية وحفلات الاستقبال الكبرى.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 2 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="furniture">
+                    <div class="h-48 bg-gradient-to-br from-blue-950 via-slate-900 to-royal-navy p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-chair text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">تأجير فرش</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-gem text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">تجهيزات داخلية راقية بسجاد أزرق وكراسي ذهبية</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            تنسيق داخلي فاخر يشمل السجاد الفاخر والكراسي الملكية المذهبة بتوزيع هندسي يضمن الراحة والفخامة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 3 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="exhibitions">
+                    <div class="h-48 bg-gradient-to-br from-slate-800 via-royal-navy to-slate-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-building-columns text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">تنظيم معارض</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-sun text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">قاعة بإضاءة بيضاء مشرقة وكراسي فاخرة</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            تجهيز قاعات المناسبات والمعارض بإضاءة احترافية بيضاء مع تنسيق متكامل للكراسي الملكية المذهبة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 4 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="european">
+                    <div class="h-48 bg-gradient-to-br from-purple-950 via-royal-navy to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-tent text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">خيام أوروبية</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-moon text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">خيمة ليلية مزينة بإضاءة ملونة وأعمدة بيضاء</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            تجهيزات الخيام الخارجية الليلية مع أحدث أنظمة الإضاءة الملونة والأعمدة الديكورية الأنيقة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 5 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="european">
+                    <div class="h-48 bg-gradient-to-br from-slate-900 via-royal-charcoal to-amber-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-campground text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">خيام أوروبية</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-maximize text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">خيمة خارجية مجهزة بالكامل مع سقف أبيض</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            تصاميم واسعة للخيام الخارجية بأسقف بيضاء عازلة تناسب كافة الفعاليات والمؤتمرات الكبرى.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 6 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="bayt-shaar">
+                    <div class="h-48 bg-gradient-to-br from-amber-900 via-stone-900 to-royal-navy p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-mosque text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">بيوت شعر</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-cloud-sun text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">خيمة صحراوية واسعة تعتمد على الإضاءة الطبيعية</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            بيوت شعر وخيام واسعة بتصميم هندسي يسمح بدخول الإضاءة الطبيعية بأناقة وانسيابية في المواقع المفتوحة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 7 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="furniture">
+                    <div class="h-48 bg-gradient-to-br from-red-950 via-royal-navy to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-rug text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">تأجير فرش</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-award text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">خيمة خارجية مفروشة بسجاد أحمر ملكي</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            تجهيز الخيام والجلسات الخارجية مع أفخر أنواع السجاد الأحمر الملكي للجلسات الشتوية واستقبال كبار الشخصيات.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 8 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="bayt-shaar">
+                    <div class="h-48 bg-gradient-to-br from-stone-900 via-amber-950 to-royal-navy p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-couch text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">بيوت شعر</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-mug-hot text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">خيمة صحراوية مجهزة بجلسات وأثاث تراثي</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            توفير وتجهيز المجالس العربية التراثية بكنب مركاز فاخر وأجواء أصيلة تعكس كرم الضيافة العربية.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 9 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover" data-category="european">
+                    <div class="h-48 bg-gradient-to-br from-royal-navy via-slate-800 to-amber-900 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-wand-magic-sparkles text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">خيام أوروبية</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-star text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">خيمة للمناسبات الخاصة مع ديكورات مميزة</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            ديكورات وتجهيزات متكاملة للخيام الخاصة بأعلى مستويات الجودة والتشطيبات الفاخرة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- المشروع 10 -->
+                <div class="project-card group bg-royal-sand rounded-3xl overflow-hidden border border-royal-gold/20 shadow-sm card-hover sm:col-span-2 lg:col-span-1" data-category="bayt-shaar">
+                    <div class="h-48 bg-gradient-to-br from-amber-950 via-royal-navy to-stone-900 p-6 flex flex-col justify-between relative overflow-hidden">
+                        <i class="fa-solid fa-landmark text-7xl text-royal-gold/15 absolute -bottom-3 -left-3"></i>
+                        <span class="self-start bg-royal-gold text-royal-navy text-xs font-extrabold px-3 py-1 rounded-full">بيوت شعر</span>
+                        <div class="text-white">
+                            <i class="fa-solid fa-fire text-royal-goldLight text-2xl mb-2"></i>
+                            <h4 class="font-heading font-bold text-lg leading-snug">بيت شعر مجهز بإضاءة تراثية وأثاث كلاسيكي</h4>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            أجواء تراثية مجهزة بأرقى أنواع الفرش والإضاءة الكلاسيكية الدافئة للمناسبات الرسمية والخاصة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم لماذا تختار مؤسسة الندي (Why Choose Us) -->
+    <section id="why-us" class="py-20 navy-gradient text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-royal-goldLight font-heading font-bold text-sm">قيمنا ومعايير التميز</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">لماذا تختار مؤسسة الندي؟</h2>
+                <div class="w-24 h-1.5 gold-gradient mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-royal-charcoal/80 backdrop-blur border border-royal-gold/30 rounded-3xl p-8 text-center space-y-4 card-hover">
+                    <div class="w-16 h-16 rounded-2xl gold-gradient text-royal-navy flex items-center justify-center text-2xl mx-auto shadow-lg">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">جودة وخبرة عالية</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        سنوات طويلة من الخبرة في توفير أرقى أنواع الخيام الأوروبية وبيوت الشعر لجميع المناسبات بأعلى مواصفات المتانة والفخامة.
+                    </p>
+                </div>
+
+                <div class="bg-royal-charcoal/80 backdrop-blur border border-royal-gold/30 rounded-3xl p-8 text-center space-y-4 card-hover">
+                    <div class="w-16 h-16 rounded-2xl gold-gradient text-royal-navy flex items-center justify-center text-2xl mx-auto shadow-lg">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">موقع استراتيجي وتغطية شاملة</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        المركز الرئيسي في الرياض، حي الخليج، مع تغطية شاملة تشمل فرع الرياض وفرع الدمام ومختلف مناطق المملكة العربية السعودية.
+                    </p>
+                </div>
+
+                <div class="bg-royal-charcoal/80 backdrop-blur border border-royal-gold/30 rounded-3xl p-8 text-center space-y-4 card-hover">
+                    <div class="w-16 h-16 rounded-2xl gold-gradient text-royal-navy flex items-center justify-center text-2xl mx-auto shadow-lg">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">فريق عمل احترافي</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        مهندسون وفنيون متخصصون في التركيب والتجهيز السريع لضمان أعلى معايير السلامة والمظهر الفاخر في الوقت المحدد.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عملاؤنا الموثوقون (Trusted Clients) -->
+    <section id="clients" class="py-16 bg-royal-sand border-b border-royal-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="text-royal-goldDark font-heading font-bold text-sm">شركاء النجاح</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-royal-navy">عملاؤنا الموثوقون</h2>
+                <p class="text-slate-600 text-sm">نفخر بشراكاتنا الاستراتيجية وتنفيذنا لمشاريع كبرى الجهات والمؤسسات في المملكة</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-royal-gold/20 shadow-sm flex items-center gap-4 hover:border-royal-gold transition">
+                    <div class="w-12 h-12 rounded-xl bg-royal-navy text-royal-gold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-masks-theater text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-royal-navy text-sm sm:text-base">الهيئة العامة للترفيه</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-royal-gold/20 shadow-sm flex items-center gap-4 hover:border-royal-gold transition">
+                    <div class="w-12 h-12 rounded-xl bg-royal-navy text-royal-gold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-horse-head text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-royal-navy text-sm sm:text-base">مركز الملك عبدالعزيز للخيل العربية</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-royal-gold/20 shadow-sm flex items-center gap-4 hover:border-royal-gold transition">
+                    <div class="w-12 h-12 rounded-xl bg-royal-navy text-royal-gold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-monument text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-royal-navy text-sm sm:text-base">الهيئة العامة للسياحة والآثار</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-royal-gold/20 shadow-sm flex items-center gap-4 hover:border-royal-gold transition">
+                    <div class="w-12 h-12 rounded-xl bg-royal-navy text-royal-gold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-industry text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-royal-navy text-sm sm:text-base">مؤسسة معدن</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-royal-gold/20 shadow-sm flex items-center gap-4 hover:border-royal-gold transition">
+                    <div class="w-12 h-12 rounded-xl bg-royal-navy text-royal-gold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-oil-well text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-royal-navy text-sm sm:text-base">أرامكو السعودية</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-royal-gold/20 shadow-sm flex items-center gap-4 hover:border-royal-gold transition">
+                    <div class="w-12 h-12 rounded-xl bg-royal-navy text-royal-gold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-royal-navy text-sm sm:text-base">وزارة الداخلية – إمارة منطقة الرياض</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل والفروع ونموذج طلب عرض سعر (Contact & Branches) -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- معلومات التواصل والفروع -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-royal-goldDark font-heading font-bold text-sm">نسعد بخدمتكم على مدار الساعة</span>
+                        <h2 class="text-3xl font-extrabold text-royal-navy mt-1">معلومات التواصل والفروع</h2>
+                        <div class="w-20 h-1.5 gold-gradient rounded-full mt-3"></div>
+                    </div>
+
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        تسعد مؤسسة الندي للخيام وتنظيم المعارض بخدمتكم وتلبية كافة احتياجات فعالياتكم في الرياض والدمام وجميع مناطق المملكة.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- الفرع الرئيسي الرياض -->
+                        <div class="bg-royal-sand rounded-2xl p-5 border border-royal-gold/20 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl gold-gradient text-royal-navy flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-royal-navy text-base">المركز الرئيسي - الرياض</h4>
+                                <p class="text-slate-600 text-sm mt-1">الرياض - حي الخليج، شارع الأمير بندر بن عبدالعزيز</p>
+                            </div>
+                        </div>
+
+                        <!-- فرع الدمام -->
+                        <div class="bg-royal-sand rounded-2xl p-5 border border-royal-gold/20 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl gold-gradient text-royal-navy flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-map-pin text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-royal-navy text-base">فرع المنطقة الشرقية - الدمام</h4>
+                                <p class="text-slate-600 text-sm mt-1">تغطية شاملة لمدينة الدمام والخبر والظهران وكافة مدن الشرقية</p>
+                            </div>
+                        </div>
+
+                        <!-- الهاتف والواتساب -->
+                        <div class="bg-royal-sand rounded-2xl p-5 border border-royal-gold/20 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-royal-navy text-base">رقم الاتصال والواتساب</h4>
+                                <a href="tel:+966582985430" dir="ltr" class="inline-block font-heading font-extrabold text-lg text-royal-navy hover:text-royal-goldDark transition mt-1">
+                                    +966582985430
+                                </a>
+                                <p class="text-xs text-slate-500 mt-0.5">متاحون للرد السريع على الاستفسارات والحجوزات</p>
+                            </div>
+                        </div>
+
+                        <!-- البريد الإلكتروني -->
+                        <div class="bg-royal-sand rounded-2xl p-5 border border-royal-gold/20 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl navy-gradient text-royal-gold flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-royal-navy text-base">البريد الإلكتروني</h4>
+                                <a href="mailto:elnadaevents@gmail.com" class="inline-block font-semibold text-sm text-royal-navy hover:text-royal-goldDark transition mt-1">
+                                    elnadaevents@gmail.com
+                                </a>
+                                <p class="text-xs text-slate-500 mt-0.5">لطلبات عروض الأسعار والمناقصات</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نموذج طلب عرض سعر سريع يرسل مباشرة للواتساب -->
+                <div class="lg:col-span-7">
+                    <div class="bg-royal-navy text-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-royal-gold/30">
+                        <h3 class="text-2xl font-extrabold mb-2">اطلب عرض سعر لفعاليتك</h3>
+                        <p class="text-gray-300 text-sm mb-6">أدخل تفاصيل مناسبتك وسيتم تحويل طلبك مباشرة عبر الواتساب لفريق المبيعات.</p>
+
+                        <form onsubmit="sendQuoteToWhatsApp(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-royal-goldLight mb-1.5">الاسم الكامل *</label>
+                                    <input type="text" id="clientName" required placeholder="أدخل اسمك الكريم" class="w-full bg-royal-charcoal border border-slate-600 focus:border-royal-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-royal-goldLight mb-1.5">رقم الجوال *</label>
+                                    <input type="tel" id="clientPhone" required placeholder="05XXXXXXXX" class="w-full bg-royal-charcoal border border-slate-600 focus:border-royal-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-royal-goldLight mb-1.5">نوع الخدمة المطلوبة *</label>
+                                    <select id="serviceType" class="w-full bg-royal-charcoal border border-slate-600 focus:border-royal-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                                        <option value="خيام أوروبية فاخرة">خيام أوروبية فاخرة</option>
+                                        <option value="بيوت شعر أصيلة">بيوت شعر أصيلة</option>
+                                        <option value="تأجير فرش وكراسي">تأجير فرش وكراسي</option>
+                                        <option value="تنظيم وتجهيز المعارض">تنظيم وتجهيز المعارض</option>
+                                        <option value="باقة متكاملة">باقة متكاملة (خيام + فرش + تجهيز)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-royal-goldLight mb-1.5">المدينة / الفرع *</label>
+                                    <select id="cityBranch" class="w-full bg-royal-charcoal border border-slate-600 focus:border-royal-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                                        <option value="الرياض">الرياض</option>
+                                        <option value="الدمام والمنطقة الشرقية">الدمام والمنطقة الشرقية</option>
+                                        <option value="منطقة أخرى في المملكة">منطقة أخرى في المملكة</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-royal-goldLight mb-1.5">تفاصيل إضافية (المقاس التقريبي، التاريخ، نوع المناسبة)</label>
+                                <textarea id="eventDetails" rows="3" placeholder="اكتب تفاصيل مناسبتك هنا..." class="w-full bg-royal-charcoal border border-slate-600 focus:border-royal-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full gold-gradient hover:opacity-95 text-royal-navy font-heading font-extrabold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>إرسال الطلب عبر واتساب (+966582985430)</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-royal-navy text-gray-400 pt-14 pb-8 border-t border-royal-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-royal-navy">
+                            <i class="fa-solid fa-campground text-lg"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-lg text-white">مؤسسة الندي للخيام وتنظيم المعارض</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        الخيار الرائد في مجال تأجير الخيام الأوروبية الفاخرة وبيوت الشعر وتنظيم المعارض والفعاليات في الرياض والدمام ومختلف مناطق المملكة.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-royal-gold transition">الرئيسية</a></li>
+                        <li><a href="#services" class="hover:text-royal-gold transition">خدماتنا المتكاملة</a></li>
+                        <li><a href="#portfolio" class="hover:text-royal-gold transition">معرض الأعمال</a></li>
+                        <li><a href="#clients" class="hover:text-royal-gold transition">عملاؤنا الموثوقون</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4">تواصل معنا مباشرة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-royal-gold"></i>
+                            <a href="tel:+966582985430" dir="ltr" class="hover:text-white transition">+966582985430</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-500"></i>
+                            <a href="https://wa.me/966582985430" target="_blank" dir="ltr" class="hover:text-white transition">+966582985430</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-royal-gold"></i>
+                            <a href="mailto:elnadaevents@gmail.com" class="hover:text-white transition">elnadaevents@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-royal-gold"></i>
+                            <span>الرياض - حي الخليج، شارع الأمير بندر بن عبدالعزيز</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>© 2026 مؤسسة الندي للخيام وتنظيم المعارض. جميع الحقوق محفوظة.</p>
+                <button onclick="copyBloggerCode()" class="text-royal-goldLight hover:underline flex items-center gap-1.5">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>نسخ كود HTML الكامل للنشر على بلوجر</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب عائم (Floating WhatsApp Button) -->
+    <a href="https://wa.me/966582985430?text=السلام%20عليكم%20مؤسسة%20الندي،%20أرغب%20في%20الاستفسار" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب" class="fixed bottom-6 left-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- إشعار منبثق مخصص (Custom Toast Notification) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden bg-royal-navy text-white border border-royal-gold px-5 py-3.5 rounded-2xl shadow-2xl items-center gap-3 text-sm font-semibold">
+        <i class="fa-solid fa-circle-check text-royal-gold text-lg"></i>
+        <span id="toastMessage">تم نسخ كود HTML بنجاح!</span>
+    </div>
+
+    <script>
+        // فتح وإغلاق قائمة الجوال
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        // تصفية مشاريع معرض الأعمال حسب التصنيف
+        function filterProjects(category, btnElement) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-royal-navy', 'text-white', 'shadow-md');
+                btn.classList.add('bg-royal-sand', 'text-royal-navy');
+            });
+            btnElement.classList.remove('bg-royal-sand', 'text-royal-navy');
+            btnElement.classList.add('bg-royal-navy', 'text-white', 'shadow-md');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // إرسال طلب عرض السعر إلى الواتساب المحدث (+966582985430)
+        function sendQuoteToWhatsApp(event) {
+            event.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const service = document.getElementById('serviceType').value;
+            const city = document.getElementById('cityBranch').value;
+            const details = document.getElementById('eventDetails').value.trim();
+
+            let message = `السلام عليكم مؤسسة الندي للخيام وتنظيم المعارض، أرغب في طلب عرض سعر:\n`;
+            message += `• الاسم: ${name}\n`;
+            message += `• الجوال: ${phone}\n`;
+            message += `• الخدمة: ${service}\n`;
+            message += `• المدينة: ${city}\n`;
+            if (details) {
+                message += `• التفاصيل: ${details}`;
+            }
+
+            const whatsappUrl = `https://wa.me/966582985430?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // عرض إشعار مخصص بدلاً من alert()
+        function showToast(text) {
+            const toast = document.getElementById('toastNotification');
+            const msg = document.getElementById('toastMessage');
+            msg.textContent = text;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // نسخ كود HTML الكامل للمدونة باستخدام execCommand لضمان التوافق
+        function copyBloggerCode() {
+            try {
+                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const textarea = document.createElement('textarea');
+                textarea.value = fullHtml;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('تم نسخ كود HTML الكامل بنجاح! يمكنك لصقه في بلوجر مباشرة.');
+            } catch (err) {
+                showToast('حدث خطأ أثناء النسخ، يرجى النسخ من محرر الكود.');
+            }
+        }
+    </script>
+</body>
+</html>

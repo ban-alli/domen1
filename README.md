@@ -1,0 +1,2 @@
+# domen1
+admin
